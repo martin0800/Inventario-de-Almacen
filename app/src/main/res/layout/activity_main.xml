@@ -1,135 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<ScrollView
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
     android:background="@color/color_fondo">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="INVENTARIO DE ALMACÉN"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="@color/color_primario"
+        android:gravity="center"
+        android:padding="12dp"/>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
+        android:orientation="horizontal">
 
-        <TextView
-            android:layout_width="match_parent"
+        <Button
+            android:id="@+id/btnModoClaro"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="STOCK CONTROL"
-            android:textSize="28sp"
-            android:textStyle="bold"
-            android:textColor="@color/color_primario"
-            android:gravity="center"
-            android:padding="12dp"/>
+            android:layout_weight="1"
+            android:text="☀ CLARO"/>
 
-        <TextView
-            android:layout_width="match_parent"
+        <Button
+            android:id="@+id/btnModoOscuro"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="Sistema de Gestión de Inventario"
-            android:textSize="16sp"
-            android:textColor="@color/color_texto_secundario"
-            android:gravity="center"
-            android:layout_marginBottom="25dp"/>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Panel de control"
-            android:textSize="21sp"
-            android:textStyle="bold"
-            android:textColor="@color/color_texto"
-            android:layout_marginBottom="12dp"/>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Bienvenido al sistema de inventario"
-            android:textSize="15sp"
-            android:textColor="@color/color_texto_secundario"
-            android:layout_marginBottom="20dp"/>
-
-        <Button
-            android:id="@+id/btnProductos"
-            android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:text="REGISTRAR PRODUCTOS"
-            android:backgroundTint="#176B43"
-            android:textColor="#FFFFFF"
-            android:layout_marginBottom="12dp"/>
-
-        <Button
-            android:id="@+id/btnInventario"
-            android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:text="CONSULTAR INVENTARIO"
-            android:backgroundTint="#176B43"
-            android:textColor="#FFFFFF"
-            android:layout_marginBottom="12dp"/>
-
-        <Button
-            android:id="@+id/btnEntradas"
-            android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:text="ENTRADAS DE MERCADERÍA"
-            android:backgroundTint="#32865A"
-            android:textColor="#FFFFFF"
-            android:layout_marginBottom="12dp"/>
-
-        <Button
-            android:id="@+id/btnSalidas"
-            android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:text="SALIDAS DE MERCADERÍA"
-            android:backgroundTint="#32865A"
-            android:textColor="#FFFFFF"
-            android:layout_marginBottom="12dp"/>
-
-        <Button
-            android:id="@+id/btnAlertas"
-            android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:text="ALERTAS DE STOCK"
-            android:backgroundTint="#D69B27"
-            android:textColor="#FFFFFF"
-            android:layout_marginBottom="12dp"/>
-
-        <Button
-            android:id="@+id/btnHistorial"
-            android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:text="HISTORIAL DE MOVIMIENTOS"
-            android:backgroundTint="#455A64"
-            android:textColor="#FFFFFF"
-            android:layout_marginBottom="12dp"/>
-
-        <Button
-            android:id="@+id/btnTema"
-            android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:text="CAMBIAR APARIENCIA"
-            android:backgroundTint="#37474F"
-            android:textColor="#FFFFFF"
-            android:layout_marginBottom="12dp"/>
-
-        <Button
-            android:id="@+id/btnCerrarSesion"
-            android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:text="CERRAR SESIÓN"
-            android:backgroundTint="#B3261E"
-            android:textColor="#FFFFFF"
-            android:layout_marginBottom="20dp"/>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="StockControl | Gestión inteligente de almacén"
-            android:textSize="12sp"
-            android:textColor="@color/color_texto_secundario"
-            android:gravity="center"
-            android:padding="15dp"/>
+            android:layout_weight="1"
+            android:text="🌙 OSCURO"/>
 
     </LinearLayout>
 
-</ScrollView>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Lista de productos"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@color/color_texto"
+        android:layout_marginBottom="10dp"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvProductos"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="8dp"/>
+
+    <Button
+        android:id="@+id/btnAgregar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="AGREGAR PRODUCTO"/>
+
+    <Button
+        android:id="@+id/btnIA"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="CONSULTAR IA"/>
+
+    <Button
+        android:id="@+id/btnCerrarSesion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="CERRAR SESIÓN"/>
+
+</LinearLayout>

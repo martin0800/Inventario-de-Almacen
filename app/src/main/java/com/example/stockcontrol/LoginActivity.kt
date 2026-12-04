@@ -8,14 +8,15 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
+import com.google.firebase.auth.FirebaseAuth
 
 class LoginActivity : AppCompatActivity() {
 
-    private lateinit var database: DatabaseHelper
+    private lateinit var auth: FirebaseAuth
 
     override fun onCreate(savedInstanceState: Bundle?) {
 
-        // Recuperar y aplicar el tema guardado antes de mostrar la pantalla
+        // Recuperar el tema guardado
         val preferencias = getSharedPreferences(
             "StockControlPreferencias",
             MODE_PRIVATE
@@ -38,7 +39,14 @@ class LoginActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
 
-        database = DatabaseHelper(this)
+        // Inicializar Firebase
+        auth = FirebaseAuth.getInstance()
+
+        // Comprobar si ya existe una sesión
+        if (auth.currentUser != null) {
+            irALista()
+            return
+        }
 
         val correo = findViewById<EditText>(R.id.etCorreo)
         val contrasena = findViewById<EditText>(R.id.etContrasena)
@@ -46,54 +54,82 @@ class LoginActivity : AppCompatActivity() {
         val btnIniciar = findViewById<Button>(R.id.btnIniciarSesion)
         val btnCrear = findViewById<Button>(R.id.btnCrearCuenta)
 
+        // Abrir pantalla de registro
         btnCrear.setOnClickListener {
             val intent = Intent(this, RegistroActivity::class.java)
             startActivity(intent)
         }
 
+        // Iniciar sesión
         btnIniciar.setOnClickListener {
 
             val email = correo.text.toString().trim()
             val password = contrasena.text.toString()
 
             when {
-
-                email.isEmpty() || password.isEmpty() -> {
-                    mensaje("Completa todos los campos")
+                email.isEmpty() -> {
+                    correo.error = "Ingresa tu correo"
+                    correo.requestFocus()
+                    return@setOnClickListener
                 }
 
                 !Patterns.EMAIL_ADDRESS.matcher(email).matches() -> {
-                    mensaje("Ingresa un correo válido")
+                    correo.error = "Ingresa un correo válido"
+                    correo.requestFocus()
+                    return@setOnClickListener
                 }
 
-                database.verificarUsuario(email, password) -> {
+                password.isEmpty() -> {
+                    contrasena.error = "Ingresa tu contraseña"
+                    contrasena.requestFocus()
+                    return@setOnClickListener
+                }
 
-                    Toast.makeText(
-                        this,
-                        "¡Bienvenido a StockControl!",
-                        Toast.LENGTH_SHORT
-                    ).show()
-
-                    val intent = Intent(this, MainActivity::class.java)
-                    startActivity(intent)
-                    finish()
+                password.length < 6 -> {
+                    contrasena.error = "Mínimo 6 caracteres"
+                    contrasena.requestFocus()
+                    return@setOnClickListener
                 }
 
                 else -> {
-                    mensaje("Correo o contraseña incorrectos")
+                    iniciarSesionFirebase(email, password)
                 }
             }
         }
     }
 
-    private fun mensaje(texto: String) {
-        Toast.makeText(this, texto, Toast.LENGTH_SHORT).show()
+    private fun iniciarSesionFirebase(
+        email: String,
+        password: String
+    ) {
+
+        auth.signInWithEmailAndPassword(email, password)
+            .addOnCompleteListener(this) { tarea ->
+
+                if (tarea.isSuccessful) {
+
+                    mensaje("Bienvenido a Inventario de Almacén")
+                    irALista()
+
+                } else {
+
+                    mensaje("Correo o contraseña incorrectos")
+                }
+            }
     }
 
-    override fun onDestroy() {
-        if (::database.isInitialized) {
-            database.close()
-        }
-        super.onDestroy()
+    private fun irALista() {
+
+        val intent = Intent(this, MainActivity::class.java)
+        startActivity(intent)
+        finish()
+    }
+
+    private fun mensaje(texto: String) {
+        Toast.makeText(
+            this,
+            texto,
+            Toast.LENGTH_SHORT
+        ).show()
     }
 }

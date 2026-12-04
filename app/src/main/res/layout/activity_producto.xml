@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -9,7 +8,7 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:orientation="vertical"
         android:padding="24dp"
         android:gravity="center_horizontal">
@@ -25,34 +24,23 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="STOCK CONTROL"
+            android:text="INVENTARIO DE ALMACÉN"
             android:textColor="@color/color_primario"
-            android:textSize="27sp"
+            android:textSize="25sp"
             android:textStyle="bold"
             android:gravity="center"
-            android:layout_marginTop="20dp"/>
+            android:layout_marginTop="35dp"/>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="REGISTRO DE PRODUCTOS"
+            android:text="AGREGAR / BUSCAR PRODUCTO"
             android:textColor="@color/color_texto"
-            android:textSize="21sp"
+            android:textSize="20sp"
             android:textStyle="bold"
             android:gravity="center"
-            android:layout_marginTop="20dp"
-            android:layout_marginBottom="20dp"/>
-
-        <EditText
-            android:id="@+id/etCodigoProducto"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:hint="Código del producto (SKU)"
-            android:inputType="text"
-            android:textColor="@color/color_texto"
-            android:textColorHint="@color/color_texto_secundario"
-            android:backgroundTint="@color/color_primario"
-            android:padding="12dp"/>
+            android:layout_marginTop="30dp"
+            android:layout_marginBottom="25dp"/>
 
         <EditText
             android:id="@+id/etNombreProducto"
@@ -63,66 +51,31 @@
             android:textColor="@color/color_texto"
             android:textColorHint="@color/color_texto_secundario"
             android:backgroundTint="@color/color_primario"
-            android:padding="12dp"
-            android:layout_marginTop="12dp"/>
+            android:padding="12dp"/>
 
-        <EditText
-            android:id="@+id/etDescripcionProducto"
+        <TextView
             android:layout_width="match_parent"
-            android:layout_height="90dp"
-            android:hint="Descripción del producto"
-            android:inputType="textMultiLine"
-            android:gravity="top"
+            android:layout_height="wrap_content"
+            android:text="Selecciona una opción:"
             android:textColor="@color/color_texto"
-            android:textColorHint="@color/color_texto_secundario"
-            android:backgroundTint="@color/color_primario"
-            android:padding="12dp"
-            android:layout_marginTop="12dp"/>
+            android:textSize="16sp"
+            android:layout_marginTop="25dp"
+            android:layout_marginBottom="8dp"/>
 
-        <EditText
-            android:id="@+id/etPrecioProducto"
+        <Spinner
+            android:id="@+id/spOpcionesProducto"
             android:layout_width="match_parent"
             android:layout_height="55dp"
-            android:hint="Precio"
-            android:inputType="numberDecimal"
-            android:textColor="@color/color_texto"
-            android:textColorHint="@color/color_texto_secundario"
-            android:backgroundTint="@color/color_primario"
-            android:padding="12dp"
-            android:layout_marginTop="12dp"/>
-
-        <EditText
-            android:id="@+id/etCantidadProducto"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:hint="Cantidad disponible"
-            android:inputType="number"
-            android:textColor="@color/color_texto"
-            android:textColorHint="@color/color_texto_secundario"
-            android:backgroundTint="@color/color_primario"
-            android:padding="12dp"
-            android:layout_marginTop="12dp"/>
-
-        <EditText
-            android:id="@+id/etStockMinimo"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:hint="Stock mínimo"
-            android:inputType="number"
-            android:textColor="@color/color_texto"
-            android:textColorHint="@color/color_texto_secundario"
-            android:backgroundTint="@color/color_primario"
-            android:padding="12dp"
-            android:layout_marginTop="12dp"/>
+            android:backgroundTint="@color/color_primario"/>
 
         <Button
-            android:id="@+id/btnGuardarProducto"
+            android:id="@+id/btnBuscarProducto"
             android:layout_width="match_parent"
-            android:layout_height="58dp"
-            android:text="GUARDAR PRODUCTO"
+            android:layout_height="55dp"
+            android:text="BUSCAR"
             android:textColor="#FFFFFF"
             android:backgroundTint="#176B43"
-            android:layout_marginTop="25dp"/>
+            android:layout_marginTop="30dp"/>
 
         <TextView
             android:layout_width="match_parent"
@@ -131,8 +84,7 @@
             android:textColor="@color/color_texto_secundario"
             android:textSize="12sp"
             android:gravity="center"
-            android:layout_marginTop="25dp"
-            android:layout_marginBottom="20dp"/>
+            android:layout_marginTop="45dp"/>
 
     </LinearLayout>
 

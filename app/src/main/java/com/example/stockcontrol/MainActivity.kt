@@ -3,156 +3,108 @@ package com.example.stockcontrol
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
-import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.google.firebase.auth.FirebaseAuth
 
 class MainActivity : AppCompatActivity() {
 
-    private val preferencias by lazy {
-        getSharedPreferences("StockControlPreferencias", MODE_PRIVATE)
-    }
+    private lateinit var auth: FirebaseAuth
+    private lateinit var listaProductos: MutableList<Producto>
+    private lateinit var adaptador: ProductoAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
-
-        aplicarTemaGuardado()
-
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        val btnProductos = findViewById<Button>(R.id.btnProductos)
-        val btnInventario = findViewById<Button>(R.id.btnInventario)
-        val btnEntradas = findViewById<Button>(R.id.btnEntradas)
-        val btnSalidas = findViewById<Button>(R.id.btnSalidas)
-        val btnAlertas = findViewById<Button>(R.id.btnAlertas)
-        val btnHistorial = findViewById<Button>(R.id.btnHistorial)
-        val btnTema = findViewById<Button>(R.id.btnTema)
+        auth = FirebaseAuth.getInstance()
 
-        btnProductos.setOnClickListener {
-            startActivity(Intent(this, ProductoActivity::class.java))
-        }
-
-        btnInventario.setOnClickListener {
-            startActivity(Intent(this, InventarioActivity::class.java))
-        }
-
-        btnEntradas.setOnClickListener {
-            startActivity(Intent(this, EntradaActivity::class.java))
-        }
-
-        btnSalidas.setOnClickListener {
-            startActivity(Intent(this, SalidaActivity::class.java))
-        }
-
-        btnAlertas.setOnClickListener {
-            startActivity(Intent(this, AlertasActivity::class.java))
-        }
-
-        btnHistorial.setOnClickListener {
-            startActivity(Intent(this, HistorialActivity::class.java))
-        }
-
-        btnTema.setOnClickListener {
-            mostrarSelectorTema()
-        }
-
-        // El botón de cerrar sesión se conectará al agregarlo al XML.
-        val btnCerrarSesion = findViewById<Button>(R.id.btnCerrarSesion)
-
-        btnCerrarSesion.setOnClickListener {
-            confirmarCierreSesion()
-        }
-    }
-
-    private fun confirmarCierreSesion() {
-
-        AlertDialog.Builder(this)
-            .setTitle("Cerrar sesión")
-            .setMessage("¿Estás seguro de que deseas cerrar sesión?")
-            .setNegativeButton("Cancelar", null)
-            .setPositiveButton("Cerrar sesión") { _, _ ->
-
-                val intent = Intent(this, LoginActivity::class.java)
-
-                intent.flags =
-                    Intent.FLAG_ACTIVITY_NEW_TASK or
-                            Intent.FLAG_ACTIVITY_CLEAR_TASK
-
-                startActivity(intent)
-                finish()
-            }
-            .show()
-    }
-
-    private fun mostrarSelectorTema() {
-
-        val opciones = arrayOf(
-            "☀️ Modo claro",
-            "🌙 Modo oscuro",
-            "⚙️ Seguir configuración del dispositivo"
+        listaProductos = mutableListOf(
+            Producto("P001", "Arroz", "Arroz 1 kg", 1500.0, 20, 5),
+            Producto("P002", "Azúcar", "Azúcar 1 kg", 1200.0, 15, 5),
+            Producto("P003", "Aceite", "Aceite 1 litro", 2500.0, 10, 3),
+            Producto("P004", "Leche", "Leche 1 litro", 1100.0, 25, 5),
+            Producto("P005", "Fideos", "Fideos 400 g", 900.0, 30, 5)
         )
 
-        AlertDialog.Builder(this)
-            .setTitle("Seleccionar apariencia")
-            .setItems(opciones) { _, seleccion ->
+        val recyclerView = findViewById<RecyclerView>(R.id.rvProductos)
+        recyclerView.layoutManager = LinearLayoutManager(this)
 
-                val tema = when (seleccion) {
-                    0 -> "claro"
-                    1 -> "oscuro"
-                    else -> "sistema"
-                }
+        adaptador = ProductoAdapter(listaProductos) { producto ->
+            abrirDetalle(producto)
+        }
 
-                preferencias.edit()
-                    .putString("tema", tema)
-                    .apply()
+        recyclerView.adapter = adaptador
 
-                aplicarTema(tema)
+        // Cambiar a modo claro
+        findViewById<Button>(R.id.btnModoClaro).setOnClickListener {
+            guardarTema("claro")
+            AppCompatDelegate.setDefaultNightMode(
+                AppCompatDelegate.MODE_NIGHT_NO
+            )
+        }
 
-                Toast.makeText(
-                    this,
-                    "Apariencia actualizada",
-                    Toast.LENGTH_SHORT
-                ).show()
+        // Cambiar a modo oscuro
+        findViewById<Button>(R.id.btnModoOscuro).setOnClickListener {
+            guardarTema("oscuro")
+            AppCompatDelegate.setDefaultNightMode(
+                AppCompatDelegate.MODE_NIGHT_YES
+            )
+        }
 
-                recreate()
-            }
-            .setNegativeButton("Cancelar", null)
-            .show()
-    }
+        // Abrir pantalla Agregar/Buscar
+        findViewById<Button>(R.id.btnAgregar).setOnClickListener {
+            val intent = Intent(this, ProductoActivity::class.java)
+            startActivity(intent)
+        }
 
-    private fun aplicarTemaGuardado() {
+        // Abrir pantalla IA
+        findViewById<Button>(R.id.btnIA).setOnClickListener {
+            val intent = Intent(this, IAActivity::class.java)
+            startActivity(intent)
+        }
 
-        val tema = preferencias.getString("tema", "sistema") ?: "sistema"
-
-        aplicarTema(tema)
-    }
-
-    private fun aplicarTema(tema: String) {
-
-        when (tema) {
-
-            "claro" -> {
-                AppCompatDelegate.setDefaultNightMode(
-                    AppCompatDelegate.MODE_NIGHT_NO
-                )
-            }
-
-            "oscuro" -> {
-                AppCompatDelegate.setDefaultNightMode(
-                    AppCompatDelegate.MODE_NIGHT_YES
-                )
-            }
-
-            else -> {
-                AppCompatDelegate.setDefaultNightMode(
-                    AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
-                )
-            }
+        // Cerrar sesión
+        findViewById<Button>(R.id.btnCerrarSesion).setOnClickListener {
+            cerrarSesion()
         }
     }
 
-    private fun mostrarMensaje(mensaje: String) {
-        Toast.makeText(this, mensaje, Toast.LENGTH_SHORT).show()
+    private fun guardarTema(tema: String) {
+        val preferencias = getSharedPreferences(
+            "StockControlPreferencias",
+            MODE_PRIVATE
+        )
+
+        preferencias.edit()
+            .putString("tema", tema)
+            .apply()
+    }
+
+    private fun abrirDetalle(producto: Producto) {
+        val intent = Intent(this, DetalleProductoActivity::class.java)
+
+        intent.putExtra("codigo", producto.codigo)
+        intent.putExtra("nombre", producto.nombre)
+        intent.putExtra("descripcion", producto.descripcion)
+        intent.putExtra("precio", producto.precio)
+        intent.putExtra("cantidad", producto.stock)
+        intent.putExtra("stockMinimo", producto.stockMinimo)
+
+        startActivity(intent)
+    }
+
+    private fun cerrarSesion() {
+        auth.signOut()
+
+        val intent = Intent(this, LoginActivity::class.java)
+        intent.flags =
+            Intent.FLAG_ACTIVITY_NEW_TASK or
+                    Intent.FLAG_ACTIVITY_CLEAR_TASK
+
+        startActivity(intent)
+        finish()
     }
 }

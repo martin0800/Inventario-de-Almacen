@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "997630169324",
+    "project_id": "inventario-de-almacen-d6ffe",
+    "storage_bucket": "inventario-de-almacen-d6ffe.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:997630169324:android:7edbf12435b77631d1d5c9",
+        "android_client_info": {
+          "package_name": "com.example.stockcontrol"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBN1jfEPeKo0u8x7_MpttsfsDE3s9WlTd4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

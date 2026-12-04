@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:layout_margin="8dp"
+    android:background="@drawable/fondo_producto">
+
+    <TextView
+        android:id="@+id/txtNombreProducto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Nombre del producto"
+        android:textSize="19sp"
+        android:textStyle="bold"
+        android:textColor="@color/color_primario"
+        android:paddingBottom="8dp"/>
+
+    <TextView
+        android:id="@+id/txtPrecioProducto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Precio: $1000"
+        android:textSize="16sp"
+        android:textColor="@color/color_texto"
+        android:paddingBottom="5dp"/>
+
+    <TextView
+        android:id="@+id/txtStockProducto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Stock: 10"
+        android:textSize="16sp"
+        android:textColor="@color/color_texto_secundario"
+        android:paddingBottom="10dp"/>
+
+    <Button
+        android:id="@+id/btnVenderProducto"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:text="Vender (-1)"
+        android:textColor="@color/color_texto_boton"
+        android:backgroundTint="@color/color_acento"/>
+
+</LinearLayout>

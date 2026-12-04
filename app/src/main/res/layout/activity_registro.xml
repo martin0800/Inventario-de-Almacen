@@ -25,9 +25,9 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="STOCK CONTROL"
+            android:text="INVENTARIO DE ALMACÉN"
             android:textColor="#176B43"
-            android:textSize="28sp"
+            android:textSize="25sp"
             android:textStyle="bold"
             android:gravity="center"
             android:layout_marginTop="20dp"/>
@@ -48,6 +48,8 @@
             android:layout_width="match_parent"
             android:layout_height="55dp"
             android:hint="Nombre completo"
+            android:textColor="#222222"
+            android:textColorHint="#757575"
             android:inputType="textPersonName"
             android:backgroundTint="#176B43"
             android:padding="12dp"/>
@@ -60,13 +62,17 @@
             android:inputType="textEmailAddress"
             android:backgroundTint="#176B43"
             android:padding="12dp"
-            android:layout_marginTop="12dp"/>
+            android:layout_marginTop="12dp"
+            android:textColor="#222222"
+            android:textColorHint="#757575"/>
 
         <EditText
             android:id="@+id/etUsuario"
             android:layout_width="match_parent"
             android:layout_height="55dp"
             android:hint="Nombre de usuario"
+            android:textColor="#222222"
+            android:textColorHint="#757575"
             android:inputType="text"
             android:backgroundTint="#176B43"
             android:padding="12dp"
@@ -80,7 +86,9 @@
             android:inputType="textPassword"
             android:backgroundTint="#176B43"
             android:padding="12dp"
-            android:layout_marginTop="12dp"/>
+            android:layout_marginTop="12dp"
+            android:textColor="#222222"
+            android:textColorHint="#757575"/>
 
         <EditText
             android:id="@+id/etConfirmarPassword"
@@ -90,7 +98,49 @@
             android:inputType="textPassword"
             android:backgroundTint="#176B43"
             android:padding="12dp"
-            android:layout_marginTop="12dp"/>
+            android:layout_marginTop="12dp"
+            android:textColor="#222222"
+            android:textColorHint="#757575"/>
+
+        <!-- Pregunta sobre el uso de la aplicación -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="¿Para qué utilizarás Inventario de Almacén?"
+            android:textColor="#263238"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:layout_marginTop="18dp"/>
+
+        <RadioGroup
+            android:id="@+id/rgUsoAplicacion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="8dp">
+
+            <RadioButton
+                android:id="@+id/rbRegistrarProductos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Registrar productos"
+                android:textColor="#444444"/>
+
+            <RadioButton
+                android:id="@+id/rbConsultarExistencias"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Consultar existencias"
+                android:textColor="#444444"/>
+
+            <RadioButton
+                android:id="@+id/rbControlarInventario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Controlar el inventario"
+                android:textColor="#444444"/>
+
+        </RadioGroup>
 
         <CheckBox
             android:id="@+id/cbTerminos"
@@ -112,7 +162,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="StockControl - Gestión de Inventario"
+            android:text="Inventario de Almacén - Gestión de Inventario"
             android:textColor="#777777"
             android:textSize="12sp"
             android:gravity="center"

@@ -11,39 +11,44 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.StockControl">
-        <activity
-            android:name=".AlertasActivity"
-            android:exported="false" />
-        <activity
-            android:name=".HistorialActivity"
-            android:exported="false" />
-        <activity
-            android:name=".SalidaActivity"
-            android:exported="false" />
-        <activity
-            android:name=".EntradaActivity"
-            android:exported="false" />
-        <activity
-            android:name=".InventarioActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ProductoActivity"
-            android:exported="false" />
+
+        <!-- Pantalla de registro -->
         <activity
             android:name=".RegistroActivity"
             android:exported="false" />
-        <activity
-            android:name=".LoginActivity"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
 
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+        <!-- Pantalla de búsqueda -->
+        <activity
+            android:name=".ProductoActivity"
+            android:exported="false" />
+
+        <!-- Detalle del producto -->
+        <activity
+            android:name=".DetalleProductoActivity"
+            android:exported="false" />
+
+        <!-- Pantalla IA -->
+        <activity
+            android:name=".IAActivity"
+            android:exported="false" />
+
+        <!-- Inventario principal -->
         <activity
             android:name=".MainActivity"
             android:exported="false" />
+
+        <!-- Inicio de sesión -->
+        <activity
+            android:name=".LoginActivity"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
+
     </application>
 
 </manifest>
