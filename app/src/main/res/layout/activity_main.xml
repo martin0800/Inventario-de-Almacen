@@ -62,6 +62,37 @@
         android:layout_height="wrap_content"
         android:text="AGREGAR PRODUCTO"/>
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnEntrada"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="ENTRADA"/>
+
+        <Button
+            android:id="@+id/btnSalida"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="SALIDA"/>
+
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnHistorial"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="HISTORIAL DE MOVIMIENTOS"/>
+    <Button
+        android:id="@+id/btnAlertas"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="🔔 ALERTAS DE INVENTARIO"/>
     <Button
         android:id="@+id/btnIA"
         android:layout_width="match_parent"

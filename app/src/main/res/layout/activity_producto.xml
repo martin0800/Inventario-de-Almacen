@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -8,18 +9,17 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp"
-        android:gravity="center_horizontal">
+        android:padding="24dp">
 
         <Button
             android:id="@+id/btnVolverProducto"
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:text="← VOLVER"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#455A64"/>
+            android:backgroundTint="#455A64"
+            android:textColor="#FFFFFF"/>
 
         <TextView
             android:layout_width="match_parent"
@@ -29,18 +29,38 @@
             android:textSize="25sp"
             android:textStyle="bold"
             android:gravity="center"
-            android:layout_marginTop="35dp"/>
+            android:layout_marginTop="25dp"/>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="AGREGAR / BUSCAR PRODUCTO"
+            android:text="REGISTRAR / BUSCAR PRODUCTO"
             android:textColor="@color/color_texto"
             android:textSize="20sp"
             android:textStyle="bold"
             android:gravity="center"
-            android:layout_marginTop="30dp"
-            android:layout_marginBottom="25dp"/>
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="20dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Código del producto"
+            android:textColor="@color/color_texto"/>
+
+        <EditText
+            android:id="@+id/etCodigoProducto"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Ejemplo: P001"
+            android:inputType="text"
+            android:textColor="@color/color_texto"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Nombre del producto"
+            android:textColor="@color/color_texto"/>
 
         <EditText
             android:id="@+id/etNombreProducto"
@@ -48,43 +68,92 @@
             android:layout_height="55dp"
             android:hint="Nombre del producto"
             android:inputType="textCapSentences"
-            android:textColor="@color/color_texto"
-            android:textColorHint="@color/color_texto_secundario"
-            android:backgroundTint="@color/color_primario"
-            android:padding="12dp"/>
+            android:textColor="@color/color_texto"/>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Selecciona una opción:"
+            android:text="Descripción"
+            android:textColor="@color/color_texto"/>
+
+        <EditText
+            android:id="@+id/etDescripcionProducto"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Descripción del producto"
+            android:inputType="textCapSentences"
+            android:textColor="@color/color_texto"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Precio"
+            android:textColor="@color/color_texto"/>
+
+        <EditText
+            android:id="@+id/etPrecioProducto"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Precio del producto"
+            android:inputType="numberDecimal"
+            android:textColor="@color/color_texto"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cantidad inicial"
+            android:textColor="@color/color_texto"/>
+
+        <EditText
+            android:id="@+id/etCantidadProducto"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Cantidad disponible"
+            android:inputType="number"
+            android:textColor="@color/color_texto"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Stock mínimo"
+            android:textColor="@color/color_texto"/>
+
+        <EditText
+            android:id="@+id/etStockMinimoProducto"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Cantidad mínima"
+            android:inputType="number"
+            android:textColor="@color/color_texto"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Selecciona una operación:"
             android:textColor="@color/color_texto"
-            android:textSize="16sp"
-            android:layout_marginTop="25dp"
-            android:layout_marginBottom="8dp"/>
+            android:layout_marginTop="20dp"/>
 
         <Spinner
             android:id="@+id/spOpcionesProducto"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:backgroundTint="@color/color_primario"/>
+            android:layout_height="55dp"/>
 
         <Button
             android:id="@+id/btnBuscarProducto"
             android:layout_width="match_parent"
             android:layout_height="55dp"
-            android:text="BUSCAR"
+            android:text="EJECUTAR"
             android:textColor="#FFFFFF"
             android:backgroundTint="#176B43"
-            android:layout_marginTop="30dp"/>
+            android:layout_marginTop="20dp"/>
 
         <TextView
+            android:id="@+id/tvResultadoProducto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="StockControl - Gestión de Inventario"
-            android:textColor="@color/color_texto_secundario"
-            android:textSize="12sp"
-            android:gravity="center"
-            android:layout_marginTop="45dp"/>
+            android:textColor="@color/color_texto"
+            android:textSize="16sp"
+            android:padding="12dp"/>
 
     </LinearLayout>
 

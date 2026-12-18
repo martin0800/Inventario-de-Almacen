@@ -3,6 +3,7 @@ package com.example.stockcontrol
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -12,6 +13,7 @@ import com.google.firebase.auth.FirebaseAuth
 class MainActivity : AppCompatActivity() {
 
     private lateinit var auth: FirebaseAuth
+    private lateinit var firestoreService: FirestoreService
     private lateinit var listaProductos: MutableList<Producto>
     private lateinit var adaptador: ProductoAdapter
 
@@ -20,14 +22,9 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         auth = FirebaseAuth.getInstance()
+        firestoreService = FirestoreService()
 
-        listaProductos = mutableListOf(
-            Producto("P001", "Arroz", "Arroz 1 kg", 1500.0, 20, 5),
-            Producto("P002", "Azúcar", "Azúcar 1 kg", 1200.0, 15, 5),
-            Producto("P003", "Aceite", "Aceite 1 litro", 2500.0, 10, 3),
-            Producto("P004", "Leche", "Leche 1 litro", 1100.0, 25, 5),
-            Producto("P005", "Fideos", "Fideos 400 g", 900.0, 30, 5)
-        )
+        listaProductos = mutableListOf()
 
         val recyclerView = findViewById<RecyclerView>(R.id.rvProductos)
         recyclerView.layoutManager = LinearLayoutManager(this)
@@ -38,7 +35,7 @@ class MainActivity : AppCompatActivity() {
 
         recyclerView.adapter = adaptador
 
-        // Cambiar a modo claro
+        // Modo claro
         findViewById<Button>(R.id.btnModoClaro).setOnClickListener {
             guardarTema("claro")
             AppCompatDelegate.setDefaultNightMode(
@@ -46,7 +43,7 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
-        // Cambiar a modo oscuro
+        // Modo oscuro
         findViewById<Button>(R.id.btnModoOscuro).setOnClickListener {
             guardarTema("oscuro")
             AppCompatDelegate.setDefaultNightMode(
@@ -54,16 +51,34 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
-        // Abrir pantalla Agregar/Buscar
+        // Agregar producto
         findViewById<Button>(R.id.btnAgregar).setOnClickListener {
-            val intent = Intent(this, ProductoActivity::class.java)
-            startActivity(intent)
+            startActivity(Intent(this, ProductoActivity::class.java))
         }
 
-        // Abrir pantalla IA
+        // Registrar entrada
+        findViewById<Button>(R.id.btnEntrada).setOnClickListener {
+            startActivity(Intent(this, EntradaActivity::class.java))
+        }
+
+        // Registrar salida
+        findViewById<Button>(R.id.btnSalida).setOnClickListener {
+            startActivity(Intent(this, SalidaActivity::class.java))
+        }
+
+        // Consultar historial
+        findViewById<Button>(R.id.btnHistorial).setOnClickListener {
+            startActivity(Intent(this, HistorialActivity::class.java))
+        }
+
+        // Consultar alertas
+        findViewById<Button>(R.id.btnAlertas).setOnClickListener {
+            startActivity(Intent(this, AlertasActivity::class.java))
+        }
+
+        // Abrir asistente IA
         findViewById<Button>(R.id.btnIA).setOnClickListener {
-            val intent = Intent(this, IAActivity::class.java)
-            startActivity(intent)
+            startActivity(Intent(this, IAActivity::class.java))
         }
 
         // Cerrar sesión
@@ -72,7 +87,48 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+
+        if (::adaptador.isInitialized) {
+            cargarProductos()
+        }
+    }
+
+    // Consultar productos en Firestore
+    private fun cargarProductos() {
+
+        firestoreService.obtenerProductos(
+            onSuccess = { productos ->
+
+                listaProductos.clear()
+                listaProductos.addAll(productos)
+
+                adaptador.notifyDataSetChanged()
+
+                if (productos.isEmpty()) {
+                    Toast.makeText(
+                        this,
+                        "Todavía no tienes productos registrados",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            },
+
+            onError = { error ->
+
+                Toast.makeText(
+                    this,
+                    "Error al consultar inventario: $error",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        )
+    }
+
+    // Guardar preferencia del tema
     private fun guardarTema(tema: String) {
+
         val preferencias = getSharedPreferences(
             "StockControlPreferencias",
             MODE_PRIVATE
@@ -83,23 +139,28 @@ class MainActivity : AppCompatActivity() {
             .apply()
     }
 
+    // Abrir detalle del producto
     private fun abrirDetalle(producto: Producto) {
+
         val intent = Intent(this, DetalleProductoActivity::class.java)
 
         intent.putExtra("codigo", producto.codigo)
         intent.putExtra("nombre", producto.nombre)
         intent.putExtra("descripcion", producto.descripcion)
         intent.putExtra("precio", producto.precio)
-        intent.putExtra("cantidad", producto.stock)
+        intent.putExtra("cantidad", producto.cantidad)
         intent.putExtra("stockMinimo", producto.stockMinimo)
 
         startActivity(intent)
     }
 
+    // Cerrar sesión
     private fun cerrarSesion() {
+
         auth.signOut()
 
         val intent = Intent(this, LoginActivity::class.java)
+
         intent.flags =
             Intent.FLAG_ACTIVITY_NEW_TASK or
                     Intent.FLAG_ACTIVITY_CLEAR_TASK

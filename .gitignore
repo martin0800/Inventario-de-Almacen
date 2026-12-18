@@ -13,3 +13,15 @@
 .externalNativeBuild
 .cxx
 local.properties
+# Configuración local de Android Studio
+.idea/
+*.iml
+
+# Archivos locales y secretos
+local.properties
+google-services.json
+
+# Archivos de compilación
+.gradle/
+build/
+app/build/
