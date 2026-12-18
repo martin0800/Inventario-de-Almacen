@@ -14,8 +14,9 @@ import com.google.firebase.Timestamp
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.GenerativeBackend
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.TimeoutCancellationException
 import java.text.SimpleDateFormat
-import java.util.Date
 import java.util.Locale
 
 class IAActivity : AppCompatActivity() {
@@ -27,11 +28,11 @@ class IAActivity : AppCompatActivity() {
     private lateinit var btnVolver: Button
     private lateinit var respuesta: TextView
 
-    // Conexión con Gemini
+    // Modelo Gemini
     private val modelo by lazy {
         Firebase.ai(
             backend = GenerativeBackend.googleAI()
-        ).generativeModel("gemini-3.8-flash")
+        ).generativeModel(getString(R.string.gemini_model))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -81,7 +82,7 @@ class IAActivity : AppCompatActivity() {
         spinner.adapter = adaptador
     }
 
-    // Identificar el tipo de consulta
+    // Identificar consulta
     private fun iniciarConsulta() {
 
         val pregunta = consulta.text.toString().trim()
@@ -116,7 +117,7 @@ class IAActivity : AppCompatActivity() {
         }
     }
 
-    // CONSULTA DIRECTA DE STOCK
+    // CONSULTAR STOCK DIRECTAMENTE EN FIRESTORE
     private fun consultarStock(pregunta: String) {
 
         firestoreService.obtenerProductos(
@@ -135,21 +136,20 @@ class IAActivity : AppCompatActivity() {
                     respuesta.text = if (productos.isEmpty()) {
                         "No tienes productos registrados."
                     } else {
-                        "No encontré ese producto. Productos disponibles:\n\n" +
+                        "No encontré ese producto.\n\nProductos disponibles:\n" +
                                 productos.joinToString("\n") {
                                     "• ${it.nombre} (${it.codigo})"
-                                } +
-                                "\n\nEscribe el nombre del producto que deseas consultar."
+                                }
                     }
 
                 } else {
 
-                    val estado = when {
-                        producto.cantidad < producto.stockMinimo ->
-                            "STOCK BAJO: necesita reposición."
-
-                        else ->
-                            "STOCK ÓPTIMO: no necesita reposición."
+                    val estado = if (
+                        producto.cantidad < producto.stockMinimo
+                    ) {
+                        "STOCK BAJO: necesita reposición."
+                    } else {
+                        "STOCK ÓPTIMO."
                     }
 
                     respuesta.text = """
@@ -157,9 +157,8 @@ class IAActivity : AppCompatActivity() {
 
                         Producto: ${producto.nombre}
                         Código: ${producto.codigo}
-
-                        Stock disponible: ${producto.cantidad} unidades
-                        Stock mínimo: ${producto.stockMinimo} unidades
+                        Stock disponible: ${producto.cantidad}
+                        Stock mínimo: ${producto.stockMinimo}
 
                         Estado: $estado
                     """.trimIndent()
@@ -199,17 +198,13 @@ class IAActivity : AppCompatActivity() {
                     if (productosBajos.isEmpty()) {
 
                         resultado.append(
-                            "Todos los productos tienen stock igual o superior " +
-                                    "a su mínimo establecido.\n\n"
+                            "Todos los productos tienen stock suficiente.\n" +
+                                    "No se requiere reposición actualmente."
                         )
-
-                        resultado.append("No se requiere reposición actualmente.")
 
                     } else {
 
-                        resultado.append(
-                            "PRODUCTOS QUE NECESITAN REPOSICIÓN:\n\n"
-                        )
+                        resultado.append("PRODUCTOS QUE NECESITAN REPOSICIÓN:\n\n")
 
                         productosBajos.forEach { producto ->
 
@@ -219,20 +214,15 @@ class IAActivity : AppCompatActivity() {
                             resultado.append(
                                 """
                                 Producto: ${producto.nombre}
-                                Código: ${producto.codigo}
                                 Stock actual: ${producto.cantidad}
                                 Stock mínimo: ${producto.stockMinimo}
-                                Cantidad mínima para recuperar el nivel: $faltante unidades
+                                Faltante: $faltante unidades
 
                                 """.trimIndent()
                             )
 
-                            resultado.append("\n\n")
+                            resultado.append("\n")
                         }
-
-                        resultado.append(
-                            "Se recomienda reponer al menos las cantidades indicadas."
-                        )
                     }
 
                     respuesta.text = resultado.toString()
@@ -286,16 +276,14 @@ class IAActivity : AppCompatActivity() {
                             Movimiento ${index + 1}
                             Tipo: ${movimiento["tipo"] ?: ""}
                             Producto: ${movimiento["nombreProducto"] ?: ""}
-                            Código: ${movimiento["codigoProducto"] ?: ""}
                             Cantidad: ${movimiento["cantidad"] ?: ""}
-                            Stock anterior: ${movimiento["stockAnterior"] ?: ""}
                             Stock final: ${movimiento["stockNuevo"] ?: ""}
                             Fecha: $fechaTexto
 
                             """.trimIndent()
                         )
 
-                        resultado.append("\n\n")
+                        resultado.append("\n")
                     }
 
                     respuesta.text = resultado.toString()
@@ -310,48 +298,49 @@ class IAActivity : AppCompatActivity() {
         )
     }
 
-    // CONSULTA AVANZADA CON GEMINI
+    // CONSULTA AVANZADA OPTIMIZADA CON GEMINI
     private fun consultaAvanzada(pregunta: String) {
+
+        respuesta.text = "Preparando información del inventario..."
 
         firestoreService.obtenerProductos(
 
             onSuccess = { productos ->
 
+                if (productos.isEmpty()) {
+                    respuesta.text = "No hay productos para analizar."
+                    finalizarConsulta()
+                    return@obtenerProductos
+                }
+
                 firestoreService.obtenerMovimientos(
 
                     onSuccess = { movimientos ->
 
+                        // Resumen del inventario
                         val datosProductos = productos.joinToString("\n") {
                             "${it.nombre}: stock ${it.cantidad}, mínimo ${it.stockMinimo}"
                         }
 
+                        // Solo los últimos 5 movimientos
                         val datosMovimientos = movimientos
                             .sortedByDescending {
                                 (it["fecha"] as? Timestamp)?.seconds ?: 0L
                             }
-                            .take(10)
+                            .take(5)
                             .joinToString("\n") {
                                 "${it["tipo"]}: ${it["nombreProducto"]}, " +
                                         "cantidad ${it["cantidad"]}, " +
                                         "stock final ${it["stockNuevo"]}"
                             }
 
-                        val prompt = """
-                            Eres el asistente de Inventario de Almacén.
-                            Responde en español y de forma clara.
-                            No inventes información.
-
-                            PREGUNTA:
-                            $pregunta
-
-                            PRODUCTOS:
-                            $datosProductos
-
-                            ÚLTIMOS MOVIMIENTOS:
-                            $datosMovimientos
-
-                            Analiza los datos y responde brevemente.
-                        """.trimIndent()
+                        // Prompt compacto desde strings.xml
+                        val prompt = getString(
+                            R.string.gemini_prompt,
+                            pregunta,
+                            datosProductos,
+                            datosMovimientos
+                        )
 
                         consultarGemini(prompt)
                     },
@@ -368,21 +357,28 @@ class IAActivity : AppCompatActivity() {
         )
     }
 
-    // CONEXIÓN CON GEMINI
+    // GEMINI CON LÍMITE DE ESPERA
     private fun consultarGemini(prompt: String) {
 
         lifecycleScope.launch {
 
             try {
 
-                respuesta.text = "Gemini está analizando..."
+                respuesta.text = "Gemini está analizando tu consulta..."
 
-                val resultado = modelo.generateContent(prompt)
+                val resultado = withTimeout(60_000L) {
+                    modelo.generateContent(prompt)
+                }
 
                 respuesta.text = resultado.text
                     ?.replace("**", "")
                     ?.replace("###", "")
                     ?: "Gemini no generó una respuesta."
+
+            } catch (e: TimeoutCancellationException) {
+
+                respuesta.text =
+                    "Gemini está tardando demasiado. Comprueba tu conexión e inténtalo nuevamente."
 
             } catch (e: Exception) {
 
@@ -391,7 +387,6 @@ class IAActivity : AppCompatActivity() {
                 )
 
             } finally {
-
                 finalizarConsulta()
             }
         }

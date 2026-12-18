@@ -1,4 +1,24 @@
-
 <resources>
+
     <string name="app_name">Inventario de Almacén</string>
+
+    <string name="gemini_model" translatable="false">gemini-3.8-flash</string>
+
+    <string name="gemini_prompt" translatable="false">
+        Eres un asistente experto en inventarios.
+        Responde en español, brevemente y con datos concretos.
+        No inventes información.
+
+        PREGUNTA:
+        %1$s
+
+        INVENTARIO:
+        %2$s
+
+        ÚLTIMOS MOVIMIENTOS:
+        %3$s
+
+        Analiza únicamente estos datos y responde de forma clara.
+    </string>
+
 </resources>

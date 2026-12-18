@@ -82,6 +82,15 @@
             android:layout_marginBottom="24dp" />
 
         <Button
+            android:id="@+id/btnEliminarProducto"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="ELIMINAR PRODUCTO"
+            android:textColor="@android:color/white"
+            android:backgroundTint="#D32F2F"
+            android:layout_marginBottom="12dp" />
+
+        <Button
             android:id="@+id/btnVolverDetalle"
             android:layout_width="match_parent"
             android:layout_height="52dp"

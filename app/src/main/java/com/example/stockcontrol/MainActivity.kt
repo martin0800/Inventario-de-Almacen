@@ -29,9 +29,21 @@ class MainActivity : AppCompatActivity() {
         val recyclerView = findViewById<RecyclerView>(R.id.rvProductos)
         recyclerView.layoutManager = LinearLayoutManager(this)
 
-        adaptador = ProductoAdapter(listaProductos) { producto ->
-            abrirDetalle(producto)
-        }
+        adaptador = ProductoAdapter(
+            listaProductos,
+            { producto ->
+                abrirDetalle(producto)
+            },
+            { producto, onSuccess, onError ->
+
+                firestoreService.actualizarStock(
+                    codigo = producto.codigo,
+                    nuevoStock = producto.stock - 1,
+                    onSuccess = onSuccess,
+                    onError = onError
+                )
+            }
+        )
 
         recyclerView.adapter = adaptador
 

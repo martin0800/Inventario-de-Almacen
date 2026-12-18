@@ -3,9 +3,13 @@ package com.example.stockcontrol
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 
 class DetalleProductoActivity : AppCompatActivity() {
+
+    private val firestoreService = FirestoreService()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,6 +42,35 @@ class DetalleProductoActivity : AppCompatActivity() {
 
         findViewById<Button>(R.id.btnVolverDetalle).setOnClickListener {
             finish()
+        }
+
+        findViewById<Button>(R.id.btnEliminarProducto).setOnClickListener {
+            AlertDialog.Builder(this)
+                .setTitle("Eliminar producto")
+                .setMessage("¿Estás seguro de eliminar $nombre?")
+                .setPositiveButton("Eliminar") { _, _ ->
+
+                    firestoreService.eliminarProducto(
+                        codigo = codigo,
+                        onSuccess = {
+                            Toast.makeText(
+                                this,
+                                "Producto eliminado correctamente",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                            finish()
+                        },
+                        onError = { error ->
+                            Toast.makeText(
+                                this,
+                                error,
+                                Toast.LENGTH_LONG
+                            ).show()
+                        }
+                    )
+                }
+                .setNegativeButton("Cancelar", null)
+                .show()
         }
     }
 }

@@ -252,4 +252,59 @@ class FirestoreService {
         }.addOnFailureListener { error ->
             onError(error.message ?: "No se pudo registrar la salida")
         }
+    }
+    // Actualizar stock de un producto en Firestore
+    fun actualizarStock(
+        codigo: String,
+        nuevoStock: Int,
+        onSuccess: () -> Unit,
+        onError: (String) -> Unit
+    ) {
+        val coleccion = obtenerColeccionProductos()
+
+        if (coleccion == null) {
+            onError("No hay una sesión iniciada")
+            return
+        }
+
+        if (nuevoStock < 0) {
+            onError("El stock no puede ser negativo")
+            return
+        }
+
+        coleccion.document(codigo)
+            .update(
+                mapOf(
+                    "cantidad" to nuevoStock,
+                    "stock" to nuevoStock
+                )
+            )
+            .addOnSuccessListener {
+                onSuccess()
+            }
+            .addOnFailureListener { error ->
+                onError(error.message ?: "Error al actualizar el stock")
+            }
+    }
+    // Eliminar producto de Firestore
+    fun eliminarProducto(
+        codigo: String,
+        onSuccess: () -> Unit,
+        onError: (String) -> Unit
+    ) {
+        val coleccion = obtenerColeccionProductos()
+
+        if (coleccion == null) {
+            onError("No hay una sesión iniciada")
+            return
+        }
+
+        coleccion.document(codigo)
+            .delete()
+            .addOnSuccessListener {
+                onSuccess()
+            }
+            .addOnFailureListener { error ->
+                onError(error.message ?: "Error al eliminar el producto")
+            }
     }}

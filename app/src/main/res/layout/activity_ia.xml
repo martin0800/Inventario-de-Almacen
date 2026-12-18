@@ -9,43 +9,55 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="22dp">
 
         <Button
             android:id="@+id/btnVolverIA"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:text="← VOLVER AL INVENTARIO" />
+            android:text="←  VOLVER AL INVENTARIO"
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="ASISTENTE IA"
-            android:textSize="25sp"
+            android:text="✦ ASISTENTE INTELIGENTE"
+            android:textSize="24sp"
             android:textStyle="bold"
             android:textColor="@color/color_primario"
             android:gravity="center"
-            android:layout_marginTop="30dp"
-            android:layout_marginBottom="25dp" />
+            android:layout_marginTop="28dp"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Consulta y analiza tu inventario con Gemini"
+            android:textColor="@color/color_texto_secundario"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:layout_marginBottom="24dp" />
 
         <EditText
             android:id="@+id/etConsultaIA"
             android:layout_width="match_parent"
             android:layout_height="60dp"
-            android:hint="Escribe tu consulta"
+            android:hint="Escribe tu consulta..."
             android:inputType="textCapSentences"
             android:textColor="@color/color_texto"
             android:textColorHint="@color/color_texto_secundario"
             android:backgroundTint="@color/color_primario"
-            android:padding="12dp" />
+            android:padding="14dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Selecciona el tipo de consulta:"
+            android:text="TIPO DE CONSULTA"
             android:textColor="@color/color_texto"
-            android:textSize="16sp"
-            android:layout_marginTop="20dp" />
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:layout_marginTop="22dp"
+            android:layout_marginBottom="8dp" />
 
         <Spinner
             android:id="@+id/spConsultaIA"
@@ -56,20 +68,31 @@
             android:id="@+id/btnConsultarIA"
             android:layout_width="match_parent"
             android:layout_height="55dp"
-            android:text="CONSULTAR IA"
-            android:layout_marginTop="25dp" />
+            android:text="✦  CONSULTAR GEMINI"
+            android:textStyle="bold"
+            android:layout_marginTop="22dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="RESPUESTA DEL ASISTENTE"
+            android:textColor="@color/color_primario"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:layout_marginTop="25dp"
+            android:layout_marginBottom="10dp" />
 
         <TextView
             android:id="@+id/tvRespuestaIA"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="130dp"
-            android:layout_marginTop="16dp"
-            android:padding="20dp"
-            android:background="#F1F5F9"
+            android:minHeight="150dp"
+            android:layout_marginBottom="20dp"
+            android:padding="18dp"
+            android:background="@color/color_superficie"
             android:text="Aquí aparecerán las respuestas del asistente IA..."
-            android:textColor="#1E293B"
-            android:textSize="16sp"
+            android:textColor="@color/color_texto"
+            android:textSize="15sp"
             android:lineSpacingExtra="6dp"
             android:gravity="top|start"
             android:elevation="3dp" />

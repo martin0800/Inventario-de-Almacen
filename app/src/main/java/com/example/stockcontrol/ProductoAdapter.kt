@@ -10,30 +10,23 @@ import androidx.recyclerview.widget.RecyclerView
 
 class ProductoAdapter(
     private val productos: MutableList<Producto>,
-    private val alSeleccionar: (Producto) -> Unit
+    private val alSeleccionar: (Producto) -> Unit,
+    private val alVender: (Producto, () -> Unit, (String) -> Unit) -> Unit
 ) : RecyclerView.Adapter<ProductoAdapter.ProductoViewHolder>() {
 
     class ProductoViewHolder(itemView: View) :
         RecyclerView.ViewHolder(itemView) {
 
-        val nombre: TextView =
-            itemView.findViewById(R.id.txtNombreProducto)
-
-        val precio: TextView =
-            itemView.findViewById(R.id.txtPrecioProducto)
-
-        val stock: TextView =
-            itemView.findViewById(R.id.txtStockProducto)
-
-        val botonVender: Button =
-            itemView.findViewById(R.id.btnVenderProducto)
+        val nombre: TextView = itemView.findViewById(R.id.txtNombreProducto)
+        val precio: TextView = itemView.findViewById(R.id.txtPrecioProducto)
+        val stock: TextView = itemView.findViewById(R.id.txtStockProducto)
+        val botonVender: Button = itemView.findViewById(R.id.btnVenderProducto)
     }
 
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
     ): ProductoViewHolder {
-
         val vista = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_producto, parent, false)
 
@@ -44,35 +37,41 @@ class ProductoAdapter(
         holder: ProductoViewHolder,
         position: Int
     ) {
-
-        val producto: Producto = productos[position]
+        val producto = productos[position]
 
         holder.nombre.text = producto.nombre
         holder.precio.text = "Precio: $${producto.precio}"
         holder.stock.text = "Stock: ${producto.stock}"
 
-        // Abrir detalle al tocar el producto
         holder.itemView.setOnClickListener {
             alSeleccionar(producto)
         }
 
-        // Descontar una unidad al vender
         holder.botonVender.setOnClickListener {
-
             if (producto.stock > 0) {
 
-                producto.stock--
+                alVender(
+                    producto,
+                    {
+                        producto.stock--
+                        holder.stock.text = "Stock: ${producto.stock}"
 
-                holder.stock.text = "Stock: ${producto.stock}"
-
-                Toast.makeText(
-                    holder.itemView.context,
-                    "Venta registrada",
-                    Toast.LENGTH_SHORT
-                ).show()
+                        Toast.makeText(
+                            holder.itemView.context,
+                            "Venta registrada correctamente",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    },
+                    { error ->
+                        Toast.makeText(
+                            holder.itemView.context,
+                            error,
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+                )
 
             } else {
-
                 Toast.makeText(
                     holder.itemView.context,
                     "No hay stock disponible",
@@ -82,7 +81,5 @@ class ProductoAdapter(
         }
     }
 
-    override fun getItemCount(): Int {
-        return productos.size
-    }
+    override fun getItemCount(): Int = productos.size
 }
